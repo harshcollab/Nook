@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build & framework output
+dist/
+.output/
+.tanstack/
+.vercel/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sandbox & internal workspace files
+.project_id
+.github_repo
+.node_modules.lock
+screenshots/
+artifacts/
+
+# OS / IDE metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

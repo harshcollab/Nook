@@ -1,0 +1,133 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: #efe8dc;
+  --color-paper: #f7f1e8;
+  --color-surface: #fbf6ee;
+  --color-ink: #1c1916;
+  --color-fg: #1c1916;
+  --color-muted: #6f6860;
+  --color-subtle: #9a9288;
+  --color-line: #ddd4c6;
+  --color-accent: #24352c;
+  --color-accent-fg: #f4efe6;
+  --color-warn: #8a5a2a;
+  --color-warn-bg: #f3e6d2;
+  --color-danger: #8f2d2d;
+  --color-danger-bg: #f3ddda;
+  --color-ok: #2c4a38;
+  --color-ok-bg: #dce8df;
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 28px;
+  --radius-3xl: 32px;
+
+  --shadow-card: 0 0 0 1px rgba(28, 25, 22, 0.06), 0 1px 2px rgba(28, 25, 22, 0.04),
+    0 8px 24px -12px rgba(28, 25, 22, 0.12);
+  --shadow-float: 0 0 0 1px rgba(28, 25, 22, 0.08), 0 12px 32px -16px rgba(28, 25, 22, 0.28);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--color-bg);
+    color: var(--color-ink);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-bg);
+    color: var(--color-ink);
+    min-height: 100dvh;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.03em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-fg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.peg-enter {
+  animation: peg-in 280ms ease-out both;
+}
+.peg-enter-2 {
+  animation: peg-in 280ms ease-out 60ms both;
+}
+.peg-enter-3 {
+  animation: peg-in 280ms ease-out 120ms both;
+}
+
+@keyframes peg-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.peg-shimmer {
+  background: linear-gradient(90deg, var(--color-paper) 0%, var(--color-surface) 50%, var(--color-paper) 100%);
+  background-size: 200% 100%;
+  animation: peg-shine 1.2s ease-in-out infinite;
+}
+
+@keyframes peg-shine {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+    color: black;
+  }
+  .print-sheet {
+    display: block;
+  }
+}
